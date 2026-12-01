@@ -467,42 +467,41 @@
           : item.isNew
           ? `<span class="px-2.5 py-1 rounded-full badge-price-drop text-[10px] font-bold uppercase tracking-wide shadow-sm">${isZh ? "新上架" : "New"}</span>`
           : "";
+        const BASIC_SLUG_MAP = {
+          "ex-bot-01": "botani-seri-meranti",
+          "ex-ue-01": "upper-east-tiger-lane",
+          "ex-hv-01": "the-haven-tambun",
+          "ex-cg-01": "canning-garden-terrace",
+          "ex-mr-01": "meru-desa-park",
+          "ex-mh-01": "manhattan-station-18",
+          "ex-ig-02": "canning-garden-terrace",
+          "ex-mv-02": "meru-desa-park"
+        };
         const isLive = Boolean(item.isLiveAI && item.slug);
-        const detailHref = isLive ? `/property/${encodeURIComponent(item.slug)}` : null;
+        const targetSlug = item.slug || BASIC_SLUG_MAP[item.id] || item.id;
+        const detailHref = `/property/${encodeURIComponent(targetSlug)}`;
         const liveBadge = isLive
           ? `<span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">✈️ AI Live</span>`
           : statusBadge;
         return `
           <article class="prop-card rounded-2xl border border-line overflow-hidden flex flex-col shadow-sm">
-            ${
-              detailHref
-                ? `<a href="${detailHref}" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">`
-                : `<button type="button" onclick="openListingModal('${item.id}')" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">`
-            }
+            <a href="${detailHref}" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}" loading="lazy" width="800" height="600" class="card-photo w-full h-full object-cover" onerror="this.style.display='none'" />
               <span class="absolute top-3 left-3 flex gap-1.5 items-center">
                 <span class="px-2.5 py-1 rounded-full bg-white/95 text-ink text-[10px] font-bold uppercase tracking-wide shadow-sm">${escapeHtml(item.tenure)}</span>
                 ${liveBadge}
               </span>
-            ${detailHref ? `</a>` : `</button>`}
+            </a>
 
             <div class="p-4 flex flex-col gap-1.5 flex-1">
               <p class="text-xl font-extrabold text-ink tabular-nums">${formatRM(item.price)}</p>
               <h3 class="text-sm font-bold text-ink leading-snug line-clamp-2">
-                ${
-                  detailHref
-                    ? `<a href="${detailHref}" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</a>`
-                    : `<button type="button" onclick="openListingModal('${item.id}')" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</button>`
-                }
+                <a href="${detailHref}" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</a>
               </h3>
               <p class="text-[13px] text-muted flex items-center gap-1.5">${icon("pin", "w-4 h-4 shrink-0")}<span class="truncate">${escapeHtml(item.area)}</span></p>
               <p class="text-[13px] text-muted pt-2 mt-0.5 border-t border-line flex items-center gap-1.5">${icon("bed", "w-4 h-4 shrink-0")}${escapeHtml(item.specs)}</p>
               <div class="grid grid-cols-2 gap-2 mt-auto pt-3">
-                ${
-                  detailHref
-                    ? `<a href="${detailHref}" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors flex items-center justify-center">${isZh ? "看详情页" : "Full Page"}</a>`
-                    : `<button type="button" onclick="openListingModal('${item.id}')" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors">${isZh ? "看详情" : "Details"}</button>`
-                }
+                <a href="${detailHref}" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors flex items-center justify-center">${isZh ? "看详情页" : "Full Page"}</a>
                 <button type="button" onclick="openBasicListingWhatsApp('${item.id}')" class="min-h-[44px] rounded-xl btn-whatsapp text-xs flex items-center justify-center gap-1.5">${icon("chat", "w-4 h-4")}<span>WhatsApp</span></button>
               </div>
             </div>

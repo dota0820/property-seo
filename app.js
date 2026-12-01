@@ -420,9 +420,9 @@
           <div class="text-[11px] text-muted mt-0.5 truncate">${escapeHtml(p.bedsSummary)} &bull; ${escapeHtml(p.sqftSummary)}</div>
           <div class="text-[10px] text-success font-semibold mt-0.5 truncate">${escapeHtml(p.landmark || p.amenityDrive)}</div>
           <div class="grid grid-cols-2 gap-1.5 mt-2.5">
-            <button type="button" onclick="openProjectModal('${p.id}')" class="py-1.5 px-2 rounded-lg bg-surface-high hover:bg-slate-200 text-ink font-bold text-[11px] transition-colors">
+            <a href="/property/${encodeURIComponent(p.slug || p.id)}" class="py-1.5 px-2 rounded-lg bg-surface-high hover:bg-slate-200 text-ink font-bold text-[11px] transition-colors text-center block">
               ${detailsLbl} &rarr;
-            </button>
+            </a>
             <button type="button" onclick="openProjectWhatsApp('${p.id}')" class="py-1.5 px-2 rounded-lg btn-whatsapp text-[11px] flex items-center justify-center gap-1">
               <span>WhatsApp</span>
             </button>
@@ -718,9 +718,9 @@
                     <div class="text-xs sm:text-sm font-extrabold leading-snug text-ink">${escapeHtml(p.name)}</div>
                     <div class="text-[10px] sm:text-[11px] text-brand-primary font-semibold">${p.verifiedUnits.length} ${state.lang === "zh" ? "套 Example" : "Examples"}</div>
                   </div>
-                  <button onclick="openProjectModal('${p.id}')" class="self-start sm:self-auto px-2.5 py-1 rounded-lg btn-brand-primary text-[10px] sm:text-[11px] font-bold">
+                  <a href="/property/${encodeURIComponent(p.slug || p.id)}" class="self-start sm:self-auto px-2.5 py-1 rounded-lg btn-brand-primary text-[10px] sm:text-[11px] font-bold">
                     ${state.lang === "zh" ? "查看" : "View"}
-                  </button>
+                  </a>
                 </div>
               </th>`
               )
@@ -937,9 +937,9 @@
               <div class="text-sm font-extrabold text-ink">${escapeHtml(p.name)}</div>
               <div class="text-xs text-muted">${escapeHtml(p.area)} &middot; ${p.verifiedUnits.length} ${state.lang === "zh" ? "套 Example 房源" : "Example Units"} &middot; ${formatRM(p.priceFrom)}+</div>
             </div>
-            <button onclick="openProjectModal('${p.id}')" class="px-3 py-1.5 rounded-lg btn-brand-primary text-xs font-bold shrink-0">
+            <a href="/property/${encodeURIComponent(p.slug || p.id)}" class="px-3 py-1.5 rounded-lg btn-brand-primary text-xs font-bold shrink-0">
               ${state.lang === "zh" ? "查看" : "View"}
-            </button>
+            </a>
           </div>`
           )
           .join("")}
