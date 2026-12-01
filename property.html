@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details | PrimeVerse Ipoh Realty</title>
+  <meta name="description" content="Verified Ipoh subsale property details, real photos, interactive location map, and instant DSR loan breakdown." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/tw-config.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-slate-50 text-ink antialiased pb-24 lg:pb-12">
+  <!-- Compact Mobile-Safe Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 shrink">
+        <a href="/" class="flex items-center gap-2 min-w-0 group">
+          <div class="w-8 h-8 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-sm shrink-0">P</div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm sm:text-base text-ink truncate leading-tight">PrimeVerse Ipoh</div>
+            <div class="text-[10px] text-slate-500 hidden sm:block leading-tight">Verified Subsale Portal</div>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600">
+        <a href="/" class="hover:text-brand-primary transition">All Homes</a>
+        <a href="/blog" class="hover:text-brand-primary transition">Ipoh SEO Blog</a>
+        <a href="/telegram-demo" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition">
+          <span>✈️</span><span>Telegram AI Upload</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+          <button id="prop-lang-en" type="button" class="px-2 py-1 rounded-md bg-white text-ink shadow-sm">EN</button>
+          <button id="prop-lang-zh" type="button" class="px-2 py-1 rounded-md text-slate-500">中文</button>
+        </div>
+        <a id="header-wa-btn" href="#" class="btn-whatsapp px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="property-root" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <div class="py-20 text-center">
+      <div class="inline-block w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin mb-3"></div>
+      <p class="text-sm text-slate-500 font-medium">Loading property details...</p>
+    </div>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="prop-lightbox" class="hidden fixed inset-0 z-[80] bg-slate-950/95 flex items-center justify-center p-4">
+    <button id="lb-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold flex items-center justify-center">×</button>
+    <button id="lb-prev" type="button" class="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">‹</button>
+    <img id="lb-img" src="" alt="Property photo" class="max-h-[85vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
+    <button id="lb-next" type="button" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">›</button>
+    <div id="lb-counter" class="absolute bottom-5 text-xs font-semibold text-white/80 bg-black/50 px-3 py-1 rounded-full"></div>
+  </div>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div id="mobile-prop-cta" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+    <div class="min-w-0">
+      <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide" id="mobile-cta-label">Asking Price</div>
+      <div class="text-base font-extrabold text-ink truncate" id="mobile-cta-price">RM —</div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="mobile-share-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Share</button>
+      <a id="mobile-wa-btn" href="#" class="btn-whatsapp px-4 py-2 rounded-xl text-xs font-bold">WhatsApp Agent</a>
+    </div>
+  </div>
+
+  <script src="/icons.js"></script>
+  <script src="/data.js"></script>
+  <script src="/property.js"></script>
+</body>
+</html>

@@ -1,6 +1,11 @@
 [build]
   publish = "."
+  functions = "netlify/functions"
 
+[functions]
+  node_bundler = "esbuild"
+
+# Security: never expose local handoff docs or serverless source code as static files
 [[redirects]]
   from = "/status/*"
   to = "/404.html"
@@ -12,3 +17,48 @@
   to = "/404.html"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Clean SEO URLs for dedicated Property, Blog, and Telegram AI Demo pages
+[[redirects]]
+  from = "/property/:slug"
+  to = "/property.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/:slug"
+  to = "/blog-post.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/telegram-demo"
+  to = "/upload-demo.html"
+  status = 200

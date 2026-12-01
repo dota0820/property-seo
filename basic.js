@@ -467,25 +467,42 @@
           : item.isNew
           ? `<span class="px-2.5 py-1 rounded-full badge-price-drop text-[10px] font-bold uppercase tracking-wide shadow-sm">${isZh ? "新上架" : "New"}</span>`
           : "";
+        const isLive = Boolean(item.isLiveAI && item.slug);
+        const detailHref = isLive ? `/property/${encodeURIComponent(item.slug)}` : null;
+        const liveBadge = isLive
+          ? `<span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">✈️ AI Live</span>`
+          : statusBadge;
         return `
           <article class="prop-card rounded-2xl border border-line overflow-hidden flex flex-col shadow-sm">
-            <button type="button" onclick="openListingModal('${item.id}')" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">
+            ${
+              detailHref
+                ? `<a href="${detailHref}" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">`
+                : `<button type="button" onclick="openListingModal('${item.id}')" class="relative block w-full aspect-[4/3] bg-slate-200 overflow-hidden" aria-label="${escapeHtml((isZh ? "查看 " : "View ") + title)}">`
+            }
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}" loading="lazy" width="800" height="600" class="card-photo w-full h-full object-cover" onerror="this.style.display='none'" />
               <span class="absolute top-3 left-3 flex gap-1.5 items-center">
                 <span class="px-2.5 py-1 rounded-full bg-white/95 text-ink text-[10px] font-bold uppercase tracking-wide shadow-sm">${escapeHtml(item.tenure)}</span>
-                ${statusBadge}
+                ${liveBadge}
               </span>
-            </button>
+            ${detailHref ? `</a>` : `</button>`}
 
             <div class="p-4 flex flex-col gap-1.5 flex-1">
               <p class="text-xl font-extrabold text-ink tabular-nums">${formatRM(item.price)}</p>
               <h3 class="text-sm font-bold text-ink leading-snug line-clamp-2">
-                <button type="button" onclick="openListingModal('${item.id}')" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</button>
+                ${
+                  detailHref
+                    ? `<a href="${detailHref}" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</a>`
+                    : `<button type="button" onclick="openListingModal('${item.id}')" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(title)}</button>`
+                }
               </h3>
               <p class="text-[13px] text-muted flex items-center gap-1.5">${icon("pin", "w-4 h-4 shrink-0")}<span class="truncate">${escapeHtml(item.area)}</span></p>
               <p class="text-[13px] text-muted pt-2 mt-0.5 border-t border-line flex items-center gap-1.5">${icon("bed", "w-4 h-4 shrink-0")}${escapeHtml(item.specs)}</p>
               <div class="grid grid-cols-2 gap-2 mt-auto pt-3">
-                <button type="button" onclick="openListingModal('${item.id}')" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors">${isZh ? "看详情" : "Details"}</button>
+                ${
+                  detailHref
+                    ? `<a href="${detailHref}" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors flex items-center justify-center">${isZh ? "看详情页" : "Full Page"}</a>`
+                    : `<button type="button" onclick="openListingModal('${item.id}')" class="min-h-[44px] rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors">${isZh ? "看详情" : "Details"}</button>`
+                }
                 <button type="button" onclick="openBasicListingWhatsApp('${item.id}')" class="min-h-[44px] rounded-xl btn-whatsapp text-xs flex items-center justify-center gap-1.5">${icon("chat", "w-4 h-4")}<span>WhatsApp</span></button>
               </div>
             </div>
@@ -498,14 +515,15 @@
     const grid = document.getElementById("basic-blog-grid");
     grid.innerHTML = BLOG_POSTS.map(
       (post) => `
-      <article onclick="openBlogModal('${post.id}')" class="prop-card bg-canvas rounded-2xl border border-line overflow-hidden cursor-pointer flex flex-col sm:flex-row">
+      <a href="/blog/${encodeURIComponent(post.slug || post.id)}" class="prop-card bg-canvas rounded-2xl border border-line overflow-hidden cursor-pointer flex flex-col sm:flex-row">
         <div class="sm:w-44 h-44 sm:h-auto shrink-0 bg-slate-200 overflow-hidden">
           <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.titleEn)}" class="card-photo w-full h-full object-cover" onerror="this.style.display='none'" />
         </div>
         <div class="p-4 sm:p-5 flex flex-col justify-between bg-white flex-1">
           <div>
-            <div class="flex items-center gap-2 text-[11px] mb-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] mb-1.5">
               <span class="px-2 py-0.5 rounded badge-accent-soft border font-bold">${escapeHtml(pick(post, "categoryEn", "categoryZh"))}</span>
+              ${post.isLiveAI ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">✨ AI Auto</span>` : ""}
               <span class="text-slate-400">${escapeHtml(post.date)} &middot; ${escapeHtml(post.readTime)}</span>
             </div>
             <h3 class="text-base font-extrabold text-ink leading-snug mb-2">${escapeHtml(pick(post, "titleEn", "titleZh"))}</h3>
@@ -513,7 +531,7 @@
           </div>
           <div class="mt-3 text-xs font-bold text-brand-primary">${state.lang === "zh" ? "阅读全文 →" : "Read Full Article →"}</div>
         </div>
-      </article>`
+      </a>`
     ).join("");
   }
 
@@ -839,10 +857,58 @@
     });
   }
 
+  async function loadLiveBasicData() {
+    try {
+      const [lRes, bRes] = await Promise.all([
+        fetch("/api/listings", { cache: "no-store" }),
+        fetch("/api/blogs", { cache: "no-store" }),
+      ]);
+      if (lRes.ok) {
+        const lJson = await lRes.json();
+        const existing = new Set(BASIC_LISTINGS.map((x) => x.id));
+        const mapped = (lJson.listings || [])
+          .filter((l) => l && l.slug && !existing.has(l.slug))
+          .map((l) => ({
+            id: l.slug,
+            slug: l.slug,
+            isLiveAI: true,
+            titleEn: l.name,
+            titleZh: l.nameZh || l.name,
+            area: l.area,
+            type: l.category === "Condo" ? "Condo" : "Landed",
+            tenure: l.tenure,
+            price: l.priceFrom,
+            isNew: true,
+            specs: `${l.bedsSummary} · ${l.sqftSummary}`,
+            furnishingEn: (l.verifiedUnits && l.verifiedUnits[0]?.furnishing) || "AI Verified Listing",
+            furnishingZh: (l.verifiedUnits && l.verifiedUnits[0]?.furnishing) || "AI 自动上架房源",
+            descEn: l.summaryEn,
+            descZh: l.summaryZh || l.summaryEn,
+            image: (l.images && l.images[0]) || "./images/botani-exterior.jpg",
+            agentId: l.specialistId || "jason-leong",
+          }));
+        if (mapped.length) {
+          BASIC_LISTINGS.unshift(...mapped);
+          renderListings();
+        }
+      }
+      if (bRes.ok) {
+        const bJson = await bRes.json();
+        const existingB = new Set(BLOG_POSTS.map((x) => x.slug || x.id));
+        const freshBlogs = (bJson.posts || []).filter((p) => p && p.slug && !existingB.has(p.slug));
+        if (freshBlogs.length) {
+          BLOG_POSTS.unshift(...freshBlogs);
+          renderBlogs();
+        }
+      }
+    } catch (_) {}
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
     initBasicStickyObserver();
     setBasicTheme(state.theme);
     setBasicLang("en");
+    loadLiveBasicData();
   });
 })();

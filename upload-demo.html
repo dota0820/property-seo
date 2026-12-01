@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram → AI → Website Auto-Upload Demo | PrimeVerse Ipoh Realty</title>
+  <meta name="description" content="Live demo: send property photos and messy notes to Telegram, and watch AI extract details, write bilingual copy, and publish a full SEO property page automatically." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/tw-config.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-slate-50 text-ink antialiased pb-16">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 min-w-0 shrink">
+        <div class="w-8 h-8 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-sm shrink-0">P</div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base text-ink truncate leading-tight">PrimeVerse Ipoh</div>
+          <div class="text-[10px] text-slate-500 hidden sm:block leading-tight">Telegram AI Auto-Publisher</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600">
+        <a href="/" class="hover:text-brand-primary transition">Pro Portal</a>
+        <a href="/basic.html" class="hover:text-brand-primary transition">Basic Demo</a>
+        <a href="/blog" class="hover:text-brand-primary transition">SEO Blog</a>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-600 text-white font-bold">
+          <span>✈️</span><span>Telegram AI Demo</span>
+        </span>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700">← 回官网</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-8">
+    <!-- Intro Header -->
+    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold mb-2">
+          <span>✈️</span><span>Live End-to-End AI Pipeline · Real Gemini Vision + Netlify Blobs</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+          发 Telegram 照片 + 随手文字 → AI 10 秒自动上架官网
+        </h1>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+          Agent 不需要学复杂的后台表格：像平时发 WhatsApp/Telegram 一样丢几张房源实拍图 + 一段简写文字（或发 <code>/blog 主题</code>），AI 自动识别图片装修、提取价格/户型/地契、定位怡保地图坐标、写中英双语 SEO 详情页并即时上线。
+        </p>
+      </div>
+      <a href="#tg-connect-card" class="shrink-0 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 inline-flex items-center gap-2 self-start md:self-auto">
+        <span>🤖</span><span>绑定你的真实 Telegram Bot</span>
+      </a>
+    </div>
+
+    <!-- Main Split Demo Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left 7 cols: Realistic Telegram Chat Simulator -->
+      <section class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+        <!-- Telegram Top Bar -->
+        <div class="bg-[#229ED9] text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-base shrink-0">🤖</div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm truncate">PrimeVerse Ipoh Auto-Listing Bot</div>
+              <div class="text-[11px] text-sky-100">bot · Online · Powered by Gemini Multimodal AI</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Live Demo</span>
+        </div>
+
+        <!-- Chat Thread -->
+        <div id="tg-chat-log" class="p-4 space-y-3 bg-[#E6EBEE] min-h-[300px] max-h-[430px] overflow-y-auto">
+          <div class="max-w-[88%] bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="font-extrabold text-sky-700 text-xs mb-1">PrimeVerse Bot</div>
+            <p>你好！直接上传 <strong>1–5 张房源照片 + 随手文字</strong>（中/英/Manglish 都行），我会自动帮你提取规格、写好双语介绍并发布到官网 <code>primeverse-property-seo.netlify.app</code>。</p>
+            <p class="mt-1.5 text-xs text-slate-500">也可以输入 <code>/blog 怡保买二手房印花税攻略</code>，让 AI 一键自动写并发布 SEO 博客！</p>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="px-4 pt-3 pb-2 bg-slate-50 border-t border-slate-200">
+          <div class="text-[11px] font-bold text-slate-500 mb-1.5">⚡ 一键填入真实 Agent 话术测试：</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-preset="botani" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-[11px] font-semibold text-slate-700">
+              🏠 Botani 角头排屋 RM688k
+            </button>
+            <button type="button" data-preset="tigerlane" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-[11px] font-semibold text-slate-700">
+              🏢 Tiger Lane 高楼公寓 RM535k
+            </button>
+            <button type="button" data-preset="blog" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-violet-400 text-[11px] font-semibold text-violet-700">
+              ✍️ /blog 自动写 SEO 文章
+            </button>
+          </div>
+        </div>
+
+        <!-- Composer Form -->
+        <form id="tg-demo-form" class="p-4 bg-white border-t border-slate-200 space-y-3">
+          <!-- Photo Upload Dropzone -->
+          <div>
+            <label for="tg-photo-input" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-sky-400 bg-slate-50 cursor-pointer transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg">📷</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">上传房源实拍图（支持多选 1–5 张 JPG/PNG/WebP）</div>
+                  <div class="text-[11px] text-slate-500 truncate" id="tg-photo-hint">可留空（自动配对应社区图）或选本地照片真上传</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 shrink-0">选照片</span>
+            </label>
+            <input id="tg-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            <div id="tg-photo-previews" class="hidden mt-2 flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <textarea
+              id="tg-message-input"
+              rows="2"
+              placeholder="输入 Agent 随手文字，例如：Botani 2sty corner 22x75 fh 4r3b RM688k renovated kitchen... 或 /blog 主题"
+              class="flex-1 w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"
+            ></textarea>
+            <button
+              id="tg-send-btn"
+              type="submit"
+              class="sm:w-32 rounded-2xl bg-[#229ED9] hover:bg-sky-600 text-white font-extrabold text-sm py-3 px-4 transition disabled:opacity-60 shrink-0 flex items-center justify-center gap-1.5"
+            >
+              <span>发送上架</span>
+              <span>✈️</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right 5 cols: Live AI Pipeline Inspector & Published Feed -->
+      <aside class="lg:col-span-5 space-y-5 min-w-0">
+        <!-- Pipeline Steps Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-ink">⚙️ 实时 AI 自动化流水线</h2>
+            <span id="pipeline-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">待命 Ready</span>
+          </div>
+          <ol class="space-y-2.5 text-xs">
+            <li id="step-1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+              <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0">1</span>
+              <span>接收图文并持久化图片至 Netlify Blobs</span>
+            </li>
+            <li id="step-2" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+              <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0">2</span>
+              <span>Gemini 多模态 AI 看图 + 提取结构化房产数据 &amp; 双语 SEO 文案</span>
+            </li>
+            <li id="step-3" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-slate-500">
+              <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0">3</span>
+              <span>自动生成独立房源页 <code>/property/:slug</code> 并同步首页地图</span>
+            </li>
+          </ol>
+
+          <div id="pipeline-result" class="hidden mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4"></div>
+        </div>
+
+        <!-- Live Published Items Feed -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-ink">🟢 已实时上架到官网的 AI 内容</h2>
+            <button id="refresh-feed-btn" type="button" class="text-xs font-bold text-blue-600 hover:underline">刷新</button>
+          </div>
+          <div id="live-feed-list" class="space-y-2.5 text-xs">
+            <div class="text-slate-400 py-4 text-center">加载中...</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Real Telegram Bot Connection Card -->
+    <section id="tg-connect-card" class="mt-8 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold mb-2">
+            <span>🤖</span><span>真机 Telegram Bot 接入状态</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">只需 2 分钟，直接用手机 Telegram 发房源上架</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+            后端 Webhook（<code>/api/telegram-webhook</code>）已部署就绪，支持手机发单图/多图相册自动上架与 <code>/blog 主题</code> 一键发博客。
+          </p>
+          <ol class="mt-4 space-y-1.5 text-xs text-slate-200 list-decimal pl-4">
+            <li>在 Telegram 搜索 <strong>@BotFather</strong>，发 <code>/newbot</code> 创建机器人，拿到 <code>Bot Token</code>。</li>
+            <li>到 Netlify 后台 <strong>Site configuration → Environment variables</strong> 新增 <code>TELEGRAM_BOT_TOKEN</code> 并触发一次重部署。</li>
+            <li>回到本页点击右侧 <strong>「一键注册 Webhook」</strong>，即可在手机 Telegram 实战演示！</li>
+          </ol>
+        </div>
+
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 lg:w-96 shrink-0 space-y-3">
+          <div class="text-xs font-bold text-slate-300">当前连接状态</div>
+          <div id="tg-status-box" class="text-xs text-slate-200 bg-black/30 rounded-xl p-3 font-mono break-all">检查中...</div>
+          <button id="tg-register-btn" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs transition disabled:opacity-50">
+            一键注册 Telegram Webhook
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/upload-demo.js"></script>
+</body>
+</html>

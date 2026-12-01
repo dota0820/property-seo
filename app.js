@@ -537,16 +537,19 @@
         const name = p.name.replace(" (Example)", "");
         const statusBadge = isViewed
           ? `<span class="px-2.5 py-1 rounded-full bg-slate-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">${isZh ? "已看过" : "Viewed"}</span>`
+          : p.isLiveAI
+          ? `<span class="px-2.5 py-1 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">✈️ ${isZh ? "AI 自动上架" : "AI Live"}</span>`
           : isNew
           ? `<span class="px-2.5 py-1 rounded-full badge-price-drop text-[10px] font-bold uppercase tracking-wide shadow-sm">${isZh ? "新上架" : "New"}</span>`
           : "";
+        const propUrl = "/property/" + encodeURIComponent(p.slug || p.id);
 
         return `
           <article class="prop-card rounded-2xl overflow-hidden shadow-sm border border-line flex flex-col">
             <div class="relative w-full aspect-[4/3] overflow-hidden bg-slate-200">
-              <button type="button" onclick="openProjectModal('${p.id}')" class="absolute inset-0 w-full h-full" aria-label="${escapeHtml(isZh ? "查看 " + name : "View " + name)}">
+              <a href="${propUrl}" class="absolute inset-0 w-full h-full block" aria-label="${escapeHtml(isZh ? "查看 " + name : "View " + name)}">
                 <img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(name)}" loading="lazy" width="800" height="600" class="card-photo w-full h-full object-cover" onerror="this.style.display='none'" />
-              </button>
+              </a>
               <div class="absolute top-3 left-3 flex gap-1.5 items-center pointer-events-none">
                 <span class="px-2.5 py-1 rounded-full bg-white/95 text-ink text-[10px] font-bold uppercase tracking-wide shadow-sm">${escapeHtml(p.tenure)}</span>
                 ${statusBadge}
@@ -567,7 +570,7 @@
                 <span class="text-xs font-semibold text-muted">RM ${p.psfAvg} psf</span>
               </p>
               <h3 class="font-bold text-base text-ink leading-snug line-clamp-1">
-                <button type="button" onclick="openProjectModal('${p.id}')" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(name)}</button>
+                <a href="${propUrl}" class="text-left hover:text-brand-primary transition-colors">${escapeHtml(name)}</a>
               </h3>
               <p class="text-sm text-muted flex items-center gap-1.5">
                 ${icon("pin", "w-4 h-4 shrink-0")}
@@ -581,9 +584,9 @@
               </div>
 
               <div class="grid grid-cols-[1fr_1fr_auto] gap-2 mt-auto pt-3">
-                <button type="button" onclick="openProjectModal('${p.id}')" class="min-h-[44px] px-2 rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors flex items-center justify-center gap-1">
-                  <span>${isZh ? "看详情" : "Details"}</span>${icon("arrow-right", "w-4 h-4")}
-                </button>
+                <a href="${propUrl}" class="min-h-[44px] px-2 rounded-xl bg-surface-high hover:bg-slate-200 text-ink font-bold text-xs transition-colors flex items-center justify-center gap-1">
+                  <span>${isZh ? "看详情页" : "Full Page"}</span>${icon("arrow-right", "w-4 h-4")}
+                </a>
                 <button type="button" onclick="openProjectWhatsApp('${p.id}')" class="min-h-[44px] px-2 rounded-xl btn-whatsapp text-xs flex items-center justify-center gap-1.5 shadow-sm">
                   ${icon("chat", "w-4 h-4")}<span>WhatsApp</span>
                 </button>
@@ -1545,6 +1548,22 @@
     });
   }
 
+  async function loadLiveListings() {
+    try {
+      const res = await fetch("/api/listings", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (!Array.isArray(json.listings) || !json.listings.length) return;
+      const existingIds = new Set(DATA.projects.map((p) => p.id));
+      const fresh = json.listings.filter((l) => l && l.id && !existingIds.has(l.id));
+      if (!fresh.length) return;
+      DATA.projects.unshift(...fresh);
+      renderProjects();
+      renderMapPins(true);
+      syncStickyFilterInputs();
+    } catch (_) {}
+  }
+
   function init() {
     bindEvents();
     initStickySearchObserver();
@@ -1553,6 +1572,7 @@
     updateCalculators();
     updateCompareCounters();
     setLanguage("en");
+    loadLiveListings();
     if (mapInstance) {
       setTimeout(function () {
         mapInstance.resize();
